@@ -1,0 +1,83 @@
+ ┌───────────────┐
+ │     START     │
+ └───────┬───────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Initialize Event Manager     │
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Define Events                │
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Register Modules (Subscribers)│
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Map Modules to Events        │
+ │ (Subscribe)                 │
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Event Occurs / Triggered     │
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Check Registered Modules     │
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Are Modules Registered?      │
+ └───────┬───────────┬──────────┘
+         │ YES       │ NO
+         ↓           ↓
+ ┌──────────────────────────┐   ┌──────────────────────────┐
+ │ Notify All Subscribed    │   │ Display "No Subscribers" │
+ │ Modules                  │   └──────────┬──────────────┘
+ └───────┬──────────────────┘              ↓
+         ↓                             (Wait for next event)
+ ┌──────────────────────────────┐
+ │ Modules Handle the Event     │
+ └───────┬──────────────────────┘
+         ↓
+ ┌──────────────────────────────┐
+ │ Wait for Next Event / Exit   │
+ └───────┬──────────────────────┘
+         ↓
+ ┌───────────────┐
+ │      END      │
+ └───────────────┘
+
+
+Steps: 
+
+1. Start the application
+     --- The Event Manager system is initialized and made ready to manage events and modules.
+
+2. Define events
+T    --- he system defines different events such as LOGIN, LOGOUT, or ORDER_PLACED that can occur in the application.
+
+3. Register modules
+     --- Different modules (subscribers) are created. Each module represents a component that wants to listen to specific events.
+
+4. Subscribe modules to events
+     --- Modules are registered to one or more events. The Event Manager maintains a mapping between events and their subscribed modules.
+
+5. Event occurrence
+     --- When an event occurs or is triggered, the Event Manager is notified about the event.
+
+6. Check for registered modules
+     --- The Event Manager checks whether any modules are subscribed to the triggered event.
+
+7. Notify subscribed modules
+     --- If modules are registered, the Event Manager notifies all subscribed modules about the event.
+
+8. Event handling by modules
+     --- Each notified module executes its handler method to process the event.
+
+9. Handle no-subscriber condition
+     --- If no module is registered for the event, the system displays a message and continues waiting for the next event.
+
+10. Wait for next event or exit
+     --- The system waits for another event to occur or terminates the application when the user chooses to exit.
